@@ -129,7 +129,7 @@ public class LevelManager : MonoBehaviour
     {
         if (ShotsRemaining == 0 && remainingSkeletons > 0) //Probably a better way to do this but it's all I can think off at the moment
         {
-            if (FindFirstObjectByType<BouncySpell>() == null)
+            if (FindObjectOfType<BouncySpell>() == null)
             {
                 return true;
             }

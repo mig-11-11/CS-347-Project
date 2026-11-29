@@ -113,6 +113,7 @@ public class MageAimAndShoot : MonoBehaviour
             {
                 activeSpell.SetTargetPosition(mouseWorldPos);
                 isChanneling = true;
+                GameAudio.PlaySfx(GameSound.Cast);
             }
         }
     }
