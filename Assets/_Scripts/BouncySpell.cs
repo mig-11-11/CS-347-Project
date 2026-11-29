@@ -32,6 +32,9 @@ public class BouncySpell : MonoBehaviour
     [Tooltip("Optional small smoke/fizzle prefab when Stone absorbs the fireball")]
     [SerializeField] private GameObject absorbVfxPrefab;
 
+    [Tooltip("Audio source for airborne spell SFX (looping)")]
+    [SerializeField] private AudioSource airborneAudio;
+
     private Rigidbody rb;
     private SpellState currentState = SpellState.Guided;
     private Vector3 targetPosition;
@@ -52,6 +55,16 @@ public class BouncySpell : MonoBehaviour
     private void Start()
     {
         targetPosition = transform.position;
+
+        if (airborneAudio != null)
+        {
+            airborneAudio.volume = GameAudio.SfxVolumeLevel;
+            if (airborneAudio.clip != null)
+            {
+                airborneAudio.timeSamples = Random.Range(0, airborneAudio.clip.samples);
+                airborneAudio.Play();
+            }
+        }
     }
 
     public void SetTargetPosition(Vector3 worldPos)
@@ -261,6 +274,7 @@ public class BouncySpell : MonoBehaviour
         if (isConsumed) return;
         isConsumed = true;
 
+        GameAudio.PlaySfx(GameSound.Explosion);
         Vector3 origin = transform.position;
 
         if (explosionVfxPrefab != null)
@@ -292,7 +306,7 @@ public class BouncySpell : MonoBehaviour
             GameObject vfx = Instantiate(absorbVfxPrefab, transform.position, Quaternion.identity);
             Destroy(vfx, 2f);
         }
-
+        GameAudio.PlaySfx(GameSound.Absorb);
         Destroy(gameObject);
     }
 

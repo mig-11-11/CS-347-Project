@@ -24,9 +24,21 @@ public class LevelHUDManager : MonoBehaviour
 
 
     private LevelManager levelManager;
-    public void HandleRetryClicked() => levelManager.RestartLevel();
-    public void HandleNextLevelClicked() => levelManager.LoadNextLevel();
-    public void HandleTitleScreenClicked() => levelManager.GoToTitle();
+    public void HandleRetryClicked()
+    {
+        GameAudio.PlaySfx(GameSound.Click);
+        levelManager.RestartLevel();
+    }
+    public void HandleNextLevelClicked()
+    {
+        GameAudio.PlaySfx(GameSound.Click);
+        levelManager.LoadNextLevel();
+    }
+    public void HandleTitleScreenClicked()
+    {
+        GameAudio.PlaySfx(GameSound.Click);
+        levelManager.GoToTitle();
+    }
 
     private void Start()
     {

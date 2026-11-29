@@ -115,6 +115,8 @@ public class SkeletonEnemy : MonoBehaviour
 
     private void OnEnemyKilled(Vector3 impactVelocity, Vector3 hitPoint)
     {
+        GameAudio.PlaySfx(GameSound.EnemyDeath);
+
         if (LevelManager.Instance != null)
         {
             LevelManager.Instance.RegisterSkeletonKill();
