@@ -794,6 +794,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a9f3d46438acac4cb1a448a7b0c2446, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  masterVolumeSlider: {fileID: 0}
+  musicVolumeSlider: {fileID: 0}
+  sfxVolumeSlider: {fileID: 0}
 --- !u!1 &1213600866
 GameObject:
   m_ObjectHideFlags: 0

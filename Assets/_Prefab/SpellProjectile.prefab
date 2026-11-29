@@ -9830,7 +9830,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   explosionVfxPrefab: {fileID: 2676913061226626617, guid: ffb6406babc0a4a28aeb89a721d363e4, type: 3}
-  absorbVfxPrefab: {fileID: 0}
+  absorbVfxPrefab: {fileID: 989669827201154486, guid: ead78a9211257449a9042af6815ee4ce, type: 3}
   airborneAudio: {fileID: 4284289421395991272}
 --- !u!54 &4551432927826122737
 Rigidbody:

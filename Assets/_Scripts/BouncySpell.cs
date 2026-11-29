@@ -172,7 +172,7 @@ public class BouncySpell : MonoBehaviour
 
                 case SurfaceMaterial.MaterialType.Stone:
                     transform.position = contact.point + contact.normal * skinWidth;
-                    Absorb();
+                    Absorb(contact.normal);
                     return;
 
                 case SurfaceMaterial.MaterialType.Metal:
@@ -296,16 +296,21 @@ public class BouncySpell : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private void Absorb()
+    private void Absorb(Vector3 surfaceNormal)
     {
         if (isConsumed) return;
         isConsumed = true;
 
         if (absorbVfxPrefab != null)
         {
-            GameObject vfx = Instantiate(absorbVfxPrefab, transform.position, Quaternion.identity);
+            Quaternion rot = surfaceNormal.sqrMagnitude > 0.001f
+                ? Quaternion.LookRotation(surfaceNormal)
+                : Quaternion.identity;
+
+            GameObject vfx = Instantiate(absorbVfxPrefab, transform.position, rot);
             Destroy(vfx, 2f);
         }
+
         GameAudio.PlaySfx(GameSound.Absorb);
         Destroy(gameObject);
     }
