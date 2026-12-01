@@ -174,8 +174,8 @@ MonoBehaviour:
   materialType: 0
   role: 0
   woodPlatformMaxHits: 3
-  hit1Tint: {r: 1, g: 0.55, b: 0.55, a: 1}
-  hit2Tint: {r: 0.75, g: 0.15, b: 0.15, a: 1}
+  hit1Tint: {r: 0.7490196, g: 0.14901961, b: 0.14901961, a: 1}
+  hit2Tint: {r: 0.49056602, g: 0.09487361, b: 0.09487361, a: 1}
   stoneImpactForce: 7.5
   metalImpactForce: 3
 --- !u!1 &3303473640244685813
